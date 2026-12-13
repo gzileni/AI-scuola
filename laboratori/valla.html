@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’officina di Valla · Laboratorio delle fonti</title>
+<style>body{margin:auto;max-width:44rem;padding:5vw;background:#fbf6eb;color:#172e32;font:1.15rem/1.55 Georgia}h1{line-height:1.1;font-size:clamp(2rem,7vw,4rem)}fieldset{margin:1rem 0;padding:1rem;border:1px solid #825331}label,textarea{display:block;margin:.5rem 0}textarea{width:98%}button,textarea{font:inherit}button{background:#154f50;color:white;padding:.6rem 1rem;border:0}output{display:block;font-weight:bold}a{color:#154f50}@media print{button{display:none}}</style>
+<header>STORIA · 25 MINUTI · A COPPIE</header>
+<h1>L’officina di Valla</h1>
+<p>Una scheda di catalogo attribuisce a un copista del 1320 tre annotazioni. Leggetele come se foste in archivio. Sono tutte inventate per l’esercizio.</p>
+<p><strong>Indizi forniti.</strong> Nel nostro archivio simulato il primo inventario è del 1410. Il catalogo online è stato aperto nel 2018. Una nota a margine può essere stata scritta dopo il testo.</p>
+<form id="prove"></form>
+<button onclick="window.print()">Stampa la scheda</button>
+<details><summary>Per chi insegna</summary><p>Chiedete se un’aggiunta recente basta a datare l’intero manoscritto. Fate cambiare una sola parola per rendere meno evidente l’incoerenza. Poi discutete quale verifica rimane necessaria anche davanti a una risposta di IA impeccabile.</p>
+<p>Confronto facoltativo con <a href="https://history.hanover.edu/texts/vallapart2.html">Lorenzo Valla, Discorso sulla Donazione, edizione bilingue</a>. Cercate Costantinopoli. Distinguete il passo riportato dalla critica di Valla.</p></details>
+<script>
+const casi=[
+['Ho ricopiato il salmo e lasciato spazio per una miniatura.',0,'È compatibile con la data. Servirebbe esaminare la pagina per confermare mano e provenienza.'],
+['Oggi, nel 1320, ho consultato il catalogo online di questo archivio.',1,'Il catalogo apre nel 2018. Cade la data attribuita a questa frase. Il resto del codice va esaminato separatamente.'],
+['Sul margine si legge «inventario 1410». La scheda non indica chi lo abbia scritto.',2,'La nota potrebbe essere posteriore. Confrontate grafia e inchiostro prima di attribuirla al copista.']];
+const form=document.querySelector('form');
+casi.forEach(([frase,ok,motivo],i)=>{
+const box=document.createElement('fieldset');
+box.innerHTML='<legend>Reperto '+(i+1)+'</legend><p>'+frase+'</p>'+['Compatibile, da autenticare','Contraddizione esplicita nella data','Possibile aggiunta di altra mano'].map((s,j)=>'<label><input required type="radio" name="r'+i+'" value="'+j+'"> '+s+'</label>').join('')+'<label>Quale indizio usi? <textarea required rows="2"></textarea></label><output aria-live="polite"></output>';
+box.oninput=()=>box.querySelector('output').textContent='';
+form.append(box)});
+form.insertAdjacentHTML('beforeend','<button>Confronta le interpretazioni</button>');
+form.onsubmit=e=>{e.preventDefault();casi.forEach(([,ok,m],i)=>form.querySelectorAll('output')[i].textContent=(Number(form.elements['r'+i].value)===ok?'Concordiamo. ':'Riesamina il reperto. ')+m)};
+</script></html>
