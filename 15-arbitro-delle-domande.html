@@ -10,15 +10,48 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .l{list-style:none;padding:0;margin:0}.l li{padding:10px 14px;border-radius:12px;margin-bottom:8px;font-size:21px;display:flex;gap:12px;align-items:center}.ok{background:#d3f9d8}.no{background:#ffe3e3}.l li b{font-size:24px}
 .cnt{display:flex;gap:20px}.cnt .card{flex:1;text-align:center}.cnt .n{font-size:48px;font-weight:800}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Arbitro delle domande</h1><p class="sub">Chi fa il tutor può rispondere solo con domande. L'arbitro fischia tutto il resto.</p>
 <div class="cnt" style="margin-bottom:14px"><div class="card"><div class="mute">Domande accettate</div><div class="n" style="color:var(--verde)" id="a">4</div></div><div class="card"><div class="mute">Falli</div><div class="n" style="color:var(--rosso)" id="f">2</div></div></div>
 <div class="row" style="margin-bottom:14px"><input id="in" style="flex:1" placeholder="La battuta del tutor…"><button class="p" id="go">Invio</button><button id="np">Nuova partita</button></div>
 <ul class="l" id="l"></ul>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const vietate=["giusto","sbagliato","la risposta è","devi"];let a=0,f=0;const L=document.getElementById('l');
-function giudica(t){const s=t.toLowerCase();const ok=t.trim().endsWith('?')&&!vietate.some(v=>s.includes(v));const li=document.createElement('li');li.className=ok?'ok':'no';li.innerHTML=`<b>${ok?'✔':'✘'}</b><span>${t}</span>`;L.prepend(li);ok?a++:f++;document.getElementById('a').textContent=a;document.getElementById('f').textContent=f}
+function giudica(t){const s=t.toLowerCase();const ok=t.trim().endsWith('?')&&!vietate.some(v=>s.includes(v));const li=document.createElement('li');li.className=ok?'ok':'no';li.innerHTML=`<b>${ok?'✔':'✘'}</b><span>${esc(t)}</span>`;L.prepend(li);ok?a++:f++;document.getElementById('a').textContent=a;document.getElementById('f').textContent=f}
 document.getElementById('go').onclick=()=>{const t=document.getElementById('in').value;if(t.trim()){giudica(t);document.getElementById('in').value=''}};
+document.getElementById('in').onkeydown=e=>{if(e.key=='Enter')document.getElementById('go').click()};
 document.getElementById('np').onclick=()=>{a=f=0;L.innerHTML='';document.getElementById('a').textContent=0;document.getElementById('f').textContent=0};
 ["Cosa succede se togli 7 da tutti e due i lati?","La risposta è 5.","Quanto fa 22 meno 7?","Devi dividere per 3.","Cosa resta da fare per avere la x da sola?","Rileggi la tua ultima riga: noti qualcosa?"].forEach(giudica);
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 16, «Un precettore per ciascuno» · app di esempio, dati inventati</footer>
+</body></html>

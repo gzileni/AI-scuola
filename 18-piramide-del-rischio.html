@@ -11,8 +11,38 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 .pir{display:flex;flex-direction:column;align-items:center;gap:8px}.f{color:#fff;border-radius:12px;padding:12px 16px;min-height:86px;display:flex;flex-direction:column;gap:6px}.f h3{margin:0;font-size:20px}.f .c{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
 .carta{background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:17px;border:3px solid transparent;cursor:grab}.carta.ok{border-color:#51cf66}.carta.no{border-color:#ff6b6b}
 .lib{margin-top:14px}.lib .c{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}.lib .carta{background:#f1e9da}.sp{font-size:16px;color:var(--mute);margin-top:8px}
-</style></head><body><main>
-<h1>La piramide del rischio</h1><p class="sub">Trascina ogni uso dell'IA nella fascia giusta, poi premi "Rivela".</p>
+.carta.scelta{outline:4px dashed #1864ab;outline-offset:2px}</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.pir .f[data-l=V]{width:64%!important}.pir .f[data-l=A]{width:76%!important}.pir .f[data-l=L]{width:88%!important}.pir .f[data-l=M]{width:100%!important}.carta{font-size:16px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
+<h1>La piramide del rischio</h1><p class="sub">Trascina una carta sul livello giusto, oppure toccala e poi tocca il livello (va bene anche sulla LIM). Trascina ogni uso dell'IA nella fascia giusta, poi premi "Rivela".</p>
 <div class="pir" id="pir">
 <div class="f" style="background:#c92a2a;width:40%" data-l="V"><h3>Vietato</h3><div class="c"></div></div>
 <div class="f" style="background:#e8590c;width:58%" data-l="A"><h3>Alto rischio</h3><div class="c"></div></div>
@@ -22,9 +52,13 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 <div class="row" style="margin-top:14px"><button class="p" id="riv">Rivela</button><input id="nt" placeholder="Nuova carta…" style="flex:1"><select id="nl"><option value="M">minimo</option><option value="L">limitato</option><option value="A">alto</option><option value="V">vietato</option></select><button id="add">Aggiungi</button></div>
 <div class="sp" id="sp"></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 let carte=[["Filtro antispam","M","Nessun effetto sulle persone: nessun obbligo particolare.","M"],["Chatbot del servizio clienti","L","Deve dire che è una macchina: obbligo di trasparenza.","A"],["Sistema che valuta le verifiche","A","Incide sul percorso di uno studente: alto rischio.","A"],["Telecamera che legge le emozioni in classe","V","Riconoscimento delle emozioni a scuola: vietato, salvo motivi medici o di sicurezza.","V"],["App che suggerisce canzoni","M","Consiglia, non decide niente di importante.","M"],["Programma che seleziona i curriculum","A","Decide sull'accesso al lavoro: alto rischio.","A"],["Videogioco con avversari IA","M","Rischio minimo.","L"],["Punteggio di affidabilità ai cittadini","V","Punteggio sociale: vietato.","V"]];
-function render(){document.querySelectorAll('.c').forEach(c=>c.innerHTML='');carte.forEach((k,i)=>{const d=document.createElement('div');d.className='carta';d.textContent=k[0];d.draggable=true;d.dataset.i=i;d.ondragstart=e=>e.dataTransfer.setData('i',i);document.querySelector(`[data-l="${k[3]}"] .c`).appendChild(d)})}
-document.querySelectorAll('[data-l]').forEach(z=>{z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();carte[e.dataTransfer.getData('i')][3]=z.dataset.l;document.getElementById('sp').textContent='';render()}});
-document.getElementById('riv').onclick=()=>{let ok=0;document.querySelectorAll('.carta').forEach(d=>{const k=carte[d.dataset.i];const g=k[1]==k[3];d.classList.add(g?'ok':'no');if(g)ok++});document.getElementById('sp').innerHTML=`${ok} carte su ${carte.length} al posto giusto. `+carte.filter(k=>k[1]!=k[3]).map(k=>`<b>${k[0]}</b>: ${k[2]}`).join(' ')};
+function render(){document.querySelectorAll('.c').forEach(c=>c.innerHTML='');carte.forEach((k,i)=>{const d=document.createElement('div');d.className='carta';d.textContent=k[0];d.draggable=true;d.dataset.i=i;d.ondragstart=e=>e.dataTransfer.setData('i',i);d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>{sel=sel===i?null:i;document.querySelectorAll('.carta').forEach(x=>x.classList.toggle('scelta',+x.dataset.i===sel))};d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();d.click()}};document.querySelector(`[data-l="${k[3]}"] .c, .c[data-l="${k[3]}"]`).appendChild(d)})}
+let sel=null;
+document.querySelectorAll('[data-l]').forEach(z=>{z.ondragover=e=>e.preventDefault();z.addEventListener('click',e=>{if(sel===null||e.target.classList.contains('carta'))return;carte[sel][3]=z.dataset.l;sel=null;render()});z.ondrop=e=>{e.preventDefault();carte[e.dataTransfer.getData('i')][3]=z.dataset.l;document.getElementById('sp').textContent='';render()}});
+document.getElementById('riv').onclick=()=>{let ok=0;document.querySelectorAll('.carta').forEach(d=>{const k=carte[d.dataset.i];const g=k[1]==k[3];d.classList.add(g?'ok':'no');if(g)ok++});document.getElementById('sp').innerHTML=`${ok} carte su ${carte.length} al posto giusto. `+carte.filter(k=>k[1]!=k[3]).map(k=>`<b>${esc(k[0])}</b>: ${esc(k[2])}`).join(' ')};
 document.getElementById('add').onclick=()=>{const t=document.getElementById('nt').value.trim();if(!t)return;carte.push([t,document.getElementById('nl').value,'Spiegazione scritta dal docente.','X']);document.getElementById('nt').value='';render()};render();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 22, «Le regole della città digitale» · app di esempio, dati inventati</footer>
+</body></html>

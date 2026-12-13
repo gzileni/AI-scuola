@@ -10,11 +10,43 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .job h2{margin:0 0 8px;font-size:26px}.task{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:19px}.tag{padding:4px 10px;border-radius:999px;color:#fff;font-size:15px;font-weight:700}.A{background:var(--blu)}.P{background:var(--acc)}
 .stack{display:flex;height:20px;border-radius:10px;overflow:hidden;margin:12px 0 6px}.stack .A{background:var(--blu)}.stack .P{background:var(--acc)}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Smonta il mestiere</h1><p class="sub">Un mestiere è fatto di compiti. ■ blu: un'IA può aiutare · ■ arancio: serve una persona.</p>
 <div class="grid2" id="g"></div>
 <div class="row" style="margin-top:14px"><input id="nm" placeholder="Nuovo mestiere…" style="flex:1"><button class="p" onclick="nuovo()">Aggiungi</button><button onclick="window.print()">Stampa</button></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const J={"Infermiere":[["Misurare la pressione","P"],["Scrivere il diario clinico","A"],["Rassicurare un paziente spaventato","P"],["Cercare le interazioni tra farmaci","A"],["Preparare la terapia","P"],["Compilare i turni","A"],["Accorgersi che qualcosa non va","P"],["Spiegare le cure alla famiglia","P"]],"Guida turistica":[["Raccontare la storia del castello","P"],["Tradurre al volo per un gruppo","A"],["Preparare un itinerario","A"],["Rispondere a una domanda imprevista","P"],["Gestire un bambino che si perde","P"],["Scrivere il testo del depliant","A"]]};
-const g=document.getElementById('g');function render(){g.innerHTML='';for(const k in J){const t=J[k],a=t.filter(x=>x[1]=='A').length,p=t.length-a;g.innerHTML+=`<div class="card job"><h2>${k}</h2>${t.map(x=>`<div class="task"><span>${x[0]}</span><span class="tag ${x[1]}">${x[1]=='A'?'può aiutare un\'IA':'serve una persona'}</span></div>`).join('')}<div class="stack"><div class="A" style="width:${100*a/t.length}%"></div><div class="P" style="width:${100*p/t.length}%"></div></div><div class="mute">In questo mestiere ${a} compiti su ${t.length} potrebbero cambiare.</div><div class="row" style="margin-top:8px"><input placeholder="Nuovo compito…" data-j="${k}" style="flex:1;font-size:17px"><button data-j="${k}" data-t="A" style="font-size:15px;padding:8px 10px">IA</button><button data-j="${k}" data-t="P" style="font-size:15px;padding:8px 10px">persona</button></div></div>`}g.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{const inp=g.querySelector(`input[data-j="${b.dataset.j}"]`);if(inp.value.trim()){J[b.dataset.j].push([inp.value.trim(),b.dataset.t]);render()}})}function nuovo(){const n=document.getElementById('nm').value.trim();if(n){J[n]=[];render()}}render();
-</script></main></body></html>
+const g=document.getElementById('g');function render(){g.innerHTML='';for(const k in J){const t=J[k],a=t.filter(x=>x[1]=='A').length,p=t.length-a;g.innerHTML+=`<div class="card job"><h2>${esc(k)}</h2>${t.map(x=>`<div class="task"><span>${esc(x[0])}</span><span class="tag ${x[1]}">${x[1]=='A'?'può aiutare un\'IA':'serve una persona'}</span></div>`).join('')}<div class="stack"><div class="A" style="width:${100*a/t.length}%"></div><div class="P" style="width:${100*p/t.length}%"></div></div><div class="mute">In questo mestiere ${a} compiti su ${t.length} potrebbero cambiare.</div><div class="row" style="margin-top:8px"><input placeholder="Nuovo compito…" data-j="${esc(k)}" style="flex:1;font-size:17px"><button data-j="${esc(k)}" data-t="A" style="font-size:15px;padding:8px 10px">IA</button><button data-j="${esc(k)}" data-t="P" style="font-size:15px;padding:8px 10px">persona</button></div></div>`}g.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{const inp=[...g.querySelectorAll('input[data-j]')].find(x=>x.dataset.j===b.dataset.j);if(inp.value.trim()){J[b.dataset.j].push([inp.value.trim(),b.dataset.t]);render()}})}function nuovo(){const n=document.getElementById('nm').value.trim();if(n){J[n]=[];render()}}render();
+</script></main><footer class="ua">Un adulto accanto · Capitolo 20, «La paura delle macchine» · app di esempio, dati inventati</footer>
+</body></html>

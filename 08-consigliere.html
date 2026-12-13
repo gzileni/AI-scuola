@@ -10,17 +10,49 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .vid{border-radius:14px;padding:18px;color:#fff;cursor:pointer;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:21px}
 .calcio{background:#2f9e44}.cucina{background:#e8590c}.scienza{background:#1971c2}.musica{background:#9c36b5}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Il consigliere</h1><p class="sub">Un'app di video che impara da ogni click. Guarda la bolla chiudersi.</p>
 <div class="card"><div class="row" style="justify-content:space-between"><b>Quanto è chiusa la tua bolla</b><b id="pct">0</b></div><div class="bar" style="margin-top:10px"><div id="bolla" style="width:0%"></div></div></div>
 <div class="grid4" id="g"></div>
 <div class="row"><button id="reset">Ricomincia</button><span class="mute" id="log">Click fatti: 0</span></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const V={calcio:["Gol più belli del mese","Rigori impossibili","Allenamento dei portieri"],cucina:["Pizza in 10 minuti","Tiramisù facile","Pasta e ceci della nonna"],scienza:["Perché il cielo è blu","Vulcani in bottiglia","Come volano gli aerei"],musica:["Impara 3 accordi","Il basso spiegato","Cantare senza stonare"]};
 let w={calcio:1,cucina:1,scienza:1,musica:1},n=0,hist=[];
 function pick(){const cats=Object.keys(w),tot=cats.reduce((a,c)=>a+w[c],0);const out=[];for(let i=0;i<4;i++){let r=Math.random()*tot,c=cats[0];for(const k of cats){r-=w[k];if(r<0){c=k;break}}out.push(c)}return out}
-function render(){const g=document.getElementById('g');g.innerHTML='';pick().forEach(c=>{const d=document.createElement('div');d.className='vid '+c;d.innerHTML=`<span>${V[c][Math.floor(Math.random()*3)]}</span><span style="font-size:15px;opacity:.85">${c}</span>`;d.onclick=()=>{w[c]+=2;n++;hist.push(c);update();render()};g.appendChild(d)});update()}
+function render(){const g=document.getElementById('g');g.innerHTML='';pick().forEach(c=>{const d=document.createElement('div');d.className='vid '+c;d.tabIndex=0;d.setAttribute('role','button');d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();d.click()}};d.innerHTML=`<span>${V[c][Math.floor(Math.random()*3)]}</span><span style="font-size:15px;opacity:.85">${c}</span>`;d.onclick=()=>{w[c]+=2;n++;hist.push(c);update();render()};g.appendChild(d)});update()}
 function update(){const tot=Object.values(w).reduce((a,b)=>a+b,0),mx=Math.max(...Object.values(w));const p=Math.round(100*(mx/tot-0.25)/0.75);document.getElementById('bolla').style.width=Math.max(0,p)+'%';document.getElementById('pct').textContent=Math.max(0,p)+' / 100';document.getElementById('log').textContent='Click fatti: '+n+(n?' · ultimi: '+hist.slice(-5).join(', '):'')}
 document.getElementById('reset').onclick=()=>{w={calcio:1,cucina:1,scienza:1,musica:1};n=0;hist=[];render()};
 w={calcio:11,cucina:1,scienza:1,musica:1};n=5;hist=['calcio','calcio','calcio','calcio','calcio'];render();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 4, «La caverna digitale» · app di esempio, dati inventati</footer>
+</body></html>

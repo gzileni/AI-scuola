@@ -10,7 +10,37 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .fonte{display:grid;grid-template-columns:120px 1fr 1fr 1.4fr 120px;gap:10px;align-items:center;margin-bottom:10px}.fonte input{width:100%}.h{font-size:16px;color:var(--mute);font-weight:700}
 .verd button{opacity:.35}.verd.ok button{opacity:1}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+#f{overflow-x:auto}.fonte{min-width:620px}
+}
+</style>
+</head><body><main>
 <h1>Carta di verifica</h1><p class="sub">Chi l'ha scritto, quando, cosa dice, ci sono prove. Tre fonti, poi il verdetto.</p>
 <div class="card"><label class="mute">Affermazione da verificare</label><input style="width:100%;font-size:24px" value="Il pesce rosso ha una memoria di soli tre secondi"></div>
 <div class="card" style="margin-top:14px" id="f">
@@ -18,8 +48,11 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 </div>
 <div class="card verd" id="verd" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>Il verdetto</b><span class="mute" id="st"></span></div><div class="row" style="margin-top:10px"><button class="vb" style="background:var(--verde);color:#fff">Vero</button><button class="vb" style="background:var(--rosso);color:#fff">Falso</button><button class="vb" style="background:var(--giallo);color:#fff">Dubbio</button><button onclick="window.print()">Stampa</button></div><div id="res" style="margin-top:10px;font-size:22px"></div><div></div></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const dati=[["Museo di storia naturale","2022","I pesci rossi ricordano per mesi: hanno imparato a reagire a un suono","sì"],["Università (studio pubblicato)","2003","Addestrati a riconoscere un segnale, lo ricordano dopo settimane","sì"],["","","",""]];
-const f=document.getElementById('f');dati.forEach((d,i)=>{const r=document.createElement('div');r.className='fonte';r.innerHTML=`<b>Fonte ${i+1}</b>`+d.map(v=>`<input value="${v}">`).join('');f.appendChild(r)});
+const f=document.getElementById('f');dati.forEach((d,i)=>{const r=document.createElement('div');r.className='fonte';r.innerHTML=`<b>Fonte ${i+1}</b>`+d.map((v,k)=>`<input value="${v}" aria-label="Fonte ${i+1}: ${['Chi l\'ha scritto','Quando','Cosa dice','Prove?'][k]}">`).join('');f.appendChild(r)});
 function chk(){const ins=[...f.querySelectorAll('input')];let ok=true;for(let i=0;i<3;i++){if(!ins[i*4].value.trim()||!ins[i*4+1].value.trim())ok=false}document.getElementById('verd').classList.toggle('ok',ok);document.getElementById('st').textContent=ok?'Tre fonti compilate: puoi decidere.':'Compila chi e quando per tutte e tre le fonti.'}
 f.addEventListener('input',chk);chk();document.querySelectorAll('.vb').forEach(b=>b.onclick=()=>{if(!document.getElementById('verd').classList.contains('ok'))return;document.getElementById('res').innerHTML='Verdetto: <b>'+b.textContent+'</b> · '+new Date().toLocaleDateString('it-IT')});
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 6, «La città che compare troppo presto» · app di esempio, dati inventati</footer>
+</body></html>

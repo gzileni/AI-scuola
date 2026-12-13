@@ -11,13 +11,50 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;font-size:19px}.tabs button.on{background:var(--acc);color:#fff}
 .par{font-size:28px;line-height:1.8;padding:28px 32px;min-height:220px}.par u{text-decoration:underline dotted 3px var(--acc);cursor:pointer;position:relative}.par u:hover::after{content:attr(data-o);position:absolute;left:0;top:110%;background:var(--ink);color:#fff;font-size:18px;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 40%;font-size:17px}.par{font-size:22px;padding:18px 16px}.nav{flex-wrap:wrap;gap:8px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1 style="font-size:26px">Semplificatore a tre livelli</h1>
 <div class="tabs" id="tabs"><button data-l="0">Originale</button><button data-l="1">Frasi corte</button><button data-l="2" class="on">Parole facili</button><button data-l="3">Con esempi</button></div>
 <div class="card par" id="p"></div>
 <div class="nav"><button id="prev">◀</button><span class="mute" id="st"></span><button class="p" id="leggi">🔊 Leggimi</button><button id="next">▶</button></div>
 <p class="mute" style="font-size:16px">Le parole sottolineate sono state sostituite: toccale per vedere l'originale.</p>
+<p class="mute" id="voce" role="status" aria-live="polite" style="font-size:16px"></p>
 <script>
+function vocLocale(){if(!('speechSynthesis' in window))return null;return speechSynthesis.getVoices().find(x=>x.localService&&/^it/i.test(x.lang))||null}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+function senzaVoce(){document.getElementById('voce').textContent='Lettura ad alta voce non disponibile: su questo computer non c\'è una voce italiana che funzioni senza Internet. Le voci in rete sono escluse perché manderebbero il testo a un server. Si può installare una voce italiana offline nelle impostazioni del sistema.'}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const V=[
 ["Nel 1095 papa Urbano II, durante il concilio di Clermont, esortò la cristianità occidentale a intraprendere una spedizione armata per sottrarre Gerusalemme al dominio musulmano, promettendo l'indulgenza ai partecipanti.","La risposta superò ogni aspettativa: oltre ai cavalieri si misero in cammino moltitudini di contadini e diseredati, guidati da predicatori come Pietro l'Eremita."],
 ["Nel 1095 il papa Urbano II parlò a una grande riunione a Clermont. Chiese ai cristiani di partire con le armi. Dovevano togliere Gerusalemme ai musulmani. A chi partiva promise il perdono dei peccati.","Risposero moltissime persone. Non solo cavalieri. Anche contadini e poveri si misero in viaggio. Li guidavano predicatori come Pietro l'Eremita."],
@@ -26,5 +63,6 @@ const V=[
 let l=2,i=0;function fmt(s){return s.replace(/(\S+)\s\[([^\]]+)\]/g,'<u data-o="originale: $2">$1</u>')}
 function show(){document.getElementById('p').innerHTML=fmt(V[l][i]);document.getElementById('st').textContent=`Paragrafo ${i+1} di ${V[0].length}`;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.l==l))}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{l=+b.dataset.l;show()});document.getElementById('next').onclick=()=>{if(i<V[0].length-1){i++;show()}};document.getElementById('prev').onclick=()=>{if(i>0){i--;show()}};
-document.getElementById('leggi').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('p').innerText);u.lang='it-IT';u.rate=.9;speechSynthesis.speak(u)};show();
-</script></main></body></html>
+document.getElementById('leggi').onclick=()=>{const v=vocLocale();if(!v){senzaVoce();return}document.getElementById('voce').textContent='';speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('p').innerText);u.voice=v;u.lang='it-IT';u.rate=.9;speechSynthesis.speak(u)};show();
+</script></main><footer class="ua">Un adulto accanto · Capitolo 19, «Imparare in modo diverso» · app di esempio, dati inventati</footer>
+</body></html>

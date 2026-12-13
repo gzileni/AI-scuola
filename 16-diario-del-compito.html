@@ -11,7 +11,36 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 textarea{width:100%;min-height:260px;font-size:21px;line-height:1.5}.ver{padding:10px 12px;border-radius:10px;background:#f1e9da;margin-bottom:8px;font-size:18px;cursor:pointer}.ver b{display:block}.ver.sel{outline:3px solid var(--acc)}
 .q{margin-bottom:10px}.q label{display:block;font-size:18px;color:var(--mute);margin-bottom:4px}.q input{width:100%}
 #stampa{display:none;background:#fff;padding:30px;font-size:19px;line-height:1.5}#stampa h2{margin-top:24px}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Diario del compito</h1><p class="sub">Scrivi, salva le versioni, dichiara come hai usato l'IA. Il processo resta in vista.</p>
 <div id="app"><div class="grid2" style="grid-template-columns:1.6fr 1fr">
 <div><div class="card"><textarea id="t">L'amicizia ai tempi dei social
@@ -27,10 +56,13 @@ Un amico vero si accorge se stai male anche se non scrivi niente. Un'app no: l'a
 <div><div class="card"><b>Versioni salvate</b><div style="margin-top:10px" id="vers"></div></div></div></div></div>
 <div id="stampa"></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const T=document.getElementById('t'),V=document.getElementById('vers');let vers=[];function ora(){return new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
 function wc(s){return s.split(/\s+/).filter(Boolean).length}function upd(){document.getElementById('w').textContent=wc(T.value)+' parole'}T.addEventListener('input',upd);upd();
 function render(){V.innerHTML=vers.map((v,i)=>`<div class="ver" data-i="${i}"><b>${v.ora} · versione ${i+1}</b>${wc(v.testo)} parole</div>`).reverse().join('')||'<span class="mute">Nessuna versione ancora.</span>';V.querySelectorAll('.ver').forEach(e=>e.onclick=()=>{T.value=vers[e.dataset.i].testo;upd();V.querySelectorAll('.ver').forEach(x=>x.classList.remove('sel'));e.classList.add('sel')})}
 document.getElementById('salva').onclick=()=>{vers.push({ora:ora(),testo:T.value});render()};
-document.getElementById('consegna').onclick=()=>{const d=[...document.querySelectorAll('.d')].map(x=>x.value);const s=document.getElementById('stampa');s.style.display='block';document.getElementById('app').style.display='none';s.innerHTML=`<h1>Compito consegnato</h1><pre style="white-space:pre-wrap;font-family:inherit">${T.value}</pre><h2>Versioni</h2>${vers.map((v,i)=>`${v.ora} · versione ${i+1} · ${wc(v.testo)} parole`).join('<br>')||'nessuna'}<h2>Dichiarazione d'uso dell'IA</h2><ol>${d.map(x=>`<li>${x}</li>`).join('')}</ol><button onclick="location.reload()">Torna indietro</button>`};
+document.getElementById('consegna').onclick=()=>{const d=[...document.querySelectorAll('.d')].map(x=>x.value);const s=document.getElementById('stampa');s.style.display='block';document.getElementById('app').style.display='none';s.innerHTML=`<h1>Compito consegnato</h1><pre style="white-space:pre-wrap;font-family:inherit">${esc(T.value)}</pre><h2>Versioni</h2>${vers.map((v,i)=>`${v.ora} · versione ${i+1} · ${wc(v.testo)} parole`).join('<br>')||'nessuna'}<h2>Dichiarazione d'uso dell'IA</h2><ol>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button onclick="location.reload()">Torna indietro</button>`};
 vers=[{ora:'15:31',testo:'L\'amicizia ai tempi dei social\n\n- amici veri vs amici online\n- la stessa parola per due cose\n- chi si accorge se stai male'},{ora:'15:55',testo:T.value.slice(0,180)},{ora:'16:20',testo:T.value.slice(0,300)},{ora:'16:42',testo:T.value}];render();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 18, «Di chi è questo tema?» · app di esempio, dati inventati</footer>
+</body></html>

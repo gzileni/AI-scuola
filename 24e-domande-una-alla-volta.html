@@ -11,13 +11,46 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 .q{padding:30px 34px}.q .d{font-size:34px;line-height:1.4;font-weight:700}.q textarea{width:100%;min-height:90px;font-size:22px;margin-top:18px}
 .aiuti{margin-top:14px;display:flex;flex-direction:column;gap:10px}.aiuto{padding:14px 18px;border-radius:12px;font-size:22px;line-height:1.5}.a1{background:#fff3bf}.a2{background:#ffe8cc}.a3{background:#d3f9d8}
 .ctrl{display:flex;gap:12px;margin-top:14px}.ctrl button{flex:1;font-size:24px}.rie{font-size:20px;line-height:1.7}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.ctrl{flex-wrap:wrap;gap:8px}.ctrl button{font-size:18px;padding:12px 10px}.q{padding:18px 16px}.q .d{font-size:26px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1 style="font-size:26px">Le domande una alla volta</h1>
 <div class="mute" id="st" style="margin-bottom:10px"></div>
 <div class="card q" id="q"></div>
 <div class="ctrl" id="ctrl"><button id="voce">Ho risposto a voce</button><button class="p" id="aiuto" style="background:var(--giallo)">Un aiuto</button><button id="next">Avanti ▶</button></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const D=[["Perché il papa chiese ai cristiani di partire?","Rileggi la seconda frase del primo blocco: cosa voleva il papa per Gerusalemme?","Chi governava Gerusalemme in quel momento, e il papa voleva che restasse così?","Voleva liberare Gerusalemme dai musulmani che la governavano. Per questo chiese ai cavalieri di partire."],["Chi partì per la crociata? Solo i cavalieri?","Cerca nel testo la parola 'anche'.","Il testo nomina due gruppi di persone oltre ai cavalieri: quali?","Non solo i cavalieri: partirono anche contadini e poveri."],["Perché quel viaggio si chiama 'crociata'?","C'entra qualcosa che i partecipanti portavano cucito sui vestiti.","Che forma aveva il segno cucito sui vestiti?","Perché i partecipanti cucivano una croce sui vestiti: da 'croce' viene 'crociata'."],["Quanto durò il viaggio e come finì?","Ci sono due date nel testo: trovale.","Dal 1096 al 1099: quanti anni sono? E cosa successe nel 1099?","Durò tre anni. Nel 1099 i crociati conquistarono Gerusalemme."]];
 let i=1,a=[0,1,0,0],liv=1;function show(){if(i>=D.length){document.getElementById('q').innerHTML='<div class="d">Fine delle domande.</div><div class="rie" style="margin-top:12px">'+D.map((d,k)=>`${k+1}. ${['senza aiuto','con un aiuto','con due aiuti','con la risposta'][a[k]]}`).join('<br>')+'</div>';document.getElementById('ctrl').style.display='none';return}const d=D[i];let h=`<div class="d">${d[0]}</div><textarea placeholder="Scrivi qui la risposta, oppure dilla a voce"></textarea><div class="aiuti">`;if(liv>=1)h+=`<div class="aiuto a1"><b>Aiuto 1.</b> ${d[1]}</div>`;if(liv>=2)h+=`<div class="aiuto a2"><b>Aiuto 2.</b> ${d[2]}</div>`;if(liv>=3)h+=`<div class="aiuto a3"><b>La risposta.</b> ${d[3]}</div>`;document.getElementById('q').innerHTML=h+'</div>';document.getElementById('st').textContent=`Domanda ${i+1} di ${D.length}`;document.getElementById('aiuto').textContent=liv>=3?'Non ci sono altri aiuti':liv==2?'La risposta':'Un aiuto'}
 document.getElementById('aiuto').onclick=()=>{if(liv<3){liv++;a[i]=liv;show()}};document.getElementById('next').onclick=()=>{i++;liv=0;if(i<D.length)a[i]=0;show()};document.getElementById('voce').onclick=()=>{i++;liv=0;show()};show();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 19, «Imparare in modo diverso» · app di esempio, dati inventati</footer>
+</body></html>

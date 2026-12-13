@@ -10,18 +10,51 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .chat{height:380px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px}.msg{max-width:70%;padding:12px 16px;border-radius:16px;font-size:21px}.io{align-self:flex-end;background:#dbe4ff}.m{align-self:flex-start;background:#f1e9da}
 .sw{display:flex;align-items:center;gap:10px;font-size:19px}.sw span.t{width:64px;height:34px;border-radius:17px;background:#ccc;position:relative}.sw span.t i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff}.sw.on span.t{background:var(--verde)}.sw.on span.t i{left:33px}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>La chat smemorata</h1><p class="sub">Una macchina gentile che risponde con frasi scritte dalla classe. La memoria è un interruttore.</p>
-<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="sw" id="sw"><span class="t"><i></i></span> Memoria: <b id="stato">spenta</b></div><button id="reset">Nuova chat</button></div>
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="sw" id="sw" role="switch" tabindex="0" aria-checked="false"><span class="t"><i></i></span> Memoria: <b id="stato">spenta</b></div><button id="reset">Nuova chat</button></div>
 <div class="card chat" id="chat"></div>
 <div class="row" style="margin-top:12px"><input id="in" style="flex:1" placeholder="Scrivi un messaggio…"><button class="p" id="invia">Invia</button></div>
 <p class="mute">Frasi della classe: "Che bello!", "Dimmi di più", "Capisco", "Interessante!", "Raccontami ancora".</p>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const frasi=["Che bello!","Dimmi di più","Capisco","Interessante!","Raccontami ancora"];let mem=false,nome=null;
 const chat=document.getElementById('chat');function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
 function rispondi(t){const m=t.match(/mi chiamo\s+(\w+)/i);if(m&&mem){nome=m[1];return "Piacere, "+nome+"!"}if(/come mi chiamo/i.test(t)){return (mem&&nome)?"Ti chiami "+nome+".":"Non lo so. Ogni messaggio per me è il primo."}return frasi[Math.floor(Math.random()*frasi.length)]}
 document.getElementById('invia').onclick=()=>{const t=document.getElementById('in').value.trim();if(!t)return;add(t,'io');setTimeout(()=>add(rispondi(t),'m'),300);document.getElementById('in').value=''};
-document.getElementById('sw').onclick=()=>{mem=!mem;nome=null;document.getElementById('sw').classList.toggle('on',mem);document.getElementById('stato').textContent=mem?'accesa':'spenta'};
+document.getElementById('sw').onclick=()=>{mem=!mem;nome=null;document.getElementById('sw').classList.toggle('on',mem);document.getElementById('sw').setAttribute('aria-checked',mem);document.getElementById('stato').textContent=mem?'accesa':'spenta'};
+document.getElementById('sw').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();document.getElementById('sw').click()}};document.getElementById('in').onkeydown=e=>{if(e.key=='Enter')document.getElementById('invia').click()};
 document.getElementById('reset').onclick=()=>{chat.innerHTML='';nome=null};
 add("Ciao, mi chiamo Luca",'io');add("Interessante!",'m');add("Come mi chiamo?",'io');add("Non lo so. Ogni messaggio per me è il primo.",'m');add("Sei mio amico?",'io');add("Che bello!",'m');
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 2, «Il sogno di costruire un uomo» · app di esempio, dati inventati</footer>
+</body></html>

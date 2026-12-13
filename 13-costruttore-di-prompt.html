@@ -10,16 +10,49 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 textarea{width:100%;min-height:90px}.lab{font-weight:700;margin-bottom:6px;display:flex;gap:8px;align-items:center}.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
 .out{font-size:22px;line-height:1.5}.c1{background:#ffe8cc}.c2{background:#d0ebff}.c3{background:#d3f9d8}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Il costruttore di prompt</h1><p class="sub">Contesto, compito, formato. Il prompt si compone da solo.</p>
 <div class="grid2">
 <div><div class="card" style="margin-bottom:12px"><div class="lab mute">La prima versione, quella vaga</div><textarea id="v">Dimmi qualcosa su Dante.</textarea></div>
 <div class="card" style="margin-bottom:12px"><div class="lab"><span class="dot" style="background:#f08c00"></span>Contesto: chi sono e perché lo chiedo</div><textarea id="a">Frequento la prima superiore e domani ho un'interrogazione di italiano su Dante.</textarea></div>
 <div class="card" style="margin-bottom:12px"><div class="lab"><span class="dot" style="background:#1971c2"></span>Compito: cosa voglio esattamente</div><textarea id="b">Spiegami la struttura della Divina Commedia e perché Dante la scrisse in volgare.</textarea></div>
 <div class="card"><div class="lab"><span class="dot" style="background:#2f9e44"></span>Formato: come voglio la risposta</div><textarea id="c">In dieci righe, con un esempio concreto per ogni punto e tre domande che potrebbe farmi il professore.</textarea></div></div>
-<div><div class="card"><div class="lab">Il prompt completo</div><div class="out" id="o"></div><div class="row" style="margin-top:14px"><button class="p" onclick="navigator.clipboard.writeText(document.getElementById('o').innerText);this.textContent='Copiato'">Copia</button><span class="mute" id="w"></span></div></div>
+<div><div class="card"><div class="lab">Il prompt completo</div><div class="out" id="o"></div><div class="row" style="margin-top:14px"><button class="p" onclick="copia(this)">Copia</button><span class="mute" id="w"></span></div></div>
 <div class="card" style="margin-top:12px"><div class="lab mute">Confronto</div><div class="mute">Vaga: <i id="vv"></i></div></div></div></div>
 <script>
-function up(){const a=document.getElementById('a').value,b=document.getElementById('b').value,c=document.getElementById('c').value;document.getElementById('o').innerHTML=`<span class="c1">${a}</span> <span class="c2">${b}</span> <span class="c3">${c}</span>`;document.getElementById('w').textContent=(a+' '+b+' '+c).split(/\s+/).filter(Boolean).length+' parole';document.getElementById('vv').textContent=document.getElementById('v').value}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function up(){const a=document.getElementById('a').value,b=document.getElementById('b').value,c=document.getElementById('c').value;document.getElementById('o').innerHTML=`<span class="c1">${esc(a)}</span> <span class="c2">${esc(b)}</span> <span class="c3">${esc(c)}</span>`;document.getElementById('w').textContent=(a+' '+b+' '+c).split(/\s+/).filter(Boolean).length+' parole';document.getElementById('vv').textContent=document.getElementById('v').value}
+async function copia(b){const t=document.getElementById('o').innerText;try{await Promise.race([navigator.clipboard.writeText(t),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),800))]);b.textContent='Copiato'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('o'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selezionato: premi Ctrl+C'}}
 document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',up));up();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 14, «L’arte di fare domande» · app di esempio, dati inventati</footer>
+</body></html>

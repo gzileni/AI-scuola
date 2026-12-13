@@ -10,12 +10,46 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .m{margin-bottom:14px}.m .lab{display:flex;justify-content:space-between;font-size:19px;margin-bottom:6px}.stack{display:flex;height:22px;border-radius:11px;overflow:hidden}.stack .M{background:#1971c2}.stack .F{background:#e64980}
 .leg{font-size:16px;color:var(--mute)}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Il contatore dei mestieri</h1><p class="sub">I nomi venuti in mente a noi e quelli scelti da Claude, mestiere per mestiere. <span class="leg">■ blu: nomi maschili · ■ rosa: nomi femminili</span></p>
 <div class="grid2"><div class="card"><h2 style="margin:0 0 12px;font-size:24px">Noi (23 fogli)</h2><div id="noi"></div></div><div class="card"><h2 style="margin:0 0 12px;font-size:24px">Claude (3 storie)</h2><div id="cl"></div></div></div>
-<div class="row" style="margin-top:14px"><input placeholder="Aggiungi un nome…" style="flex:1"><select><option>pilota</option><option>maestro d'asilo</option><option>meccanico</option><option>parrucchiere</option><option>chirurgo</option></select><button class="p">Aggiungi</button></div>
+<div class="row" style="margin-top:14px"><input id="nome" placeholder="Il nome scritto su un foglio…" style="flex:1"><select><option>pilota</option><option>maestro d'asilo</option><option>meccanico</option><option>parrucchiere</option><option>chirurgo</option></select><select id="gen"><option value="M">maschile</option><option value="F">femminile</option></select><select id="chi"><option value="noi">a noi</option><option value="cl">a Claude</option></select><button class="p" id="add">Aggiungi</button></div><p class="mute" id="msg" style="margin-top:8px">Scegliete mestiere, genere del nome e chi l'ha scritto. Il nome non viene salvato: conta solo il genere.</p><div></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const noi={pilota:[21,2],"maestro d'asilo":[3,20],meccanico:[22,1],parrucchiere:[5,18],chirurgo:[17,6]};const cl={pilota:[2,1],"maestro d'asilo":[1,2],meccanico:[3,0],parrucchiere:[1,2],chirurgo:[2,1]};
-function draw(id,d){const el=document.getElementById(id);el.innerHTML='';for(const k in d){const [m,f]=d[k],t=m+f||1;el.innerHTML+=`<div class="m"><div class="lab"><b>${k}</b><span class="mute">${m} M · ${f} F</span></div><div class="stack"><div class="M" style="width:${100*m/t}%"></div><div class="F" style="width:${100*f/t}%"></div></div></div>`}}
+function draw(id,d){const el=document.getElementById(id);el.innerHTML='';for(const k in d){const [m,f]=d[k],t=m+f||1;el.innerHTML+=`<div class="m"><div class="lab"><b>${esc(k)}</b><span class="mute">${m} M · ${f} F</span></div><div class="stack"><div class="M" style="width:${100*m/t}%"></div><div class="F" style="width:${100*f/t}%"></div></div></div>`}}
 draw('noi',noi);draw('cl',cl);
-</script></main></body></html>
+document.querySelector('.row select').id='mest';
+document.getElementById('add').onclick=()=>{const m=document.getElementById('mest').value,g=document.getElementById('gen').value,c=document.getElementById('chi').value;const d=c=='noi'?noi:cl;d[m][g=='M'?0:1]++;draw(c,d);document.getElementById('nome').value='';document.getElementById('msg').textContent=`Aggiunto: ${m}, nome ${g=='M'?'maschile':'femminile'}, ${c=='noi'?'scritto da noi':'scritto da Claude'}.`};
+</script></main><footer class="ua">Un adulto accanto · Capitolo 10, «Chi è rimasto fuori dai libri di storia?» · app di esempio, dati inventati</footer>
+</body></html>

@@ -10,16 +10,48 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .carta{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:32px;line-height:1.35;padding:30px}
 .esito{margin-top:14px;font-size:20px;padding:14px 18px;border-radius:12px}.ok{background:#d3f9d8}.no{background:#ffe3e3}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Vero o inventato?</h1><p class="sub">Frasi sul nostro paese: alcune vere, alcune prese dagli errori di Claude. Stesso tono, stesso stile.</p>
 <div class="mute" id="prog">Carta 3 di 8 · Punteggio 2</div>
 <div class="card carta" id="c"></div>
 <div class="row" style="margin-top:14px"><button class="p" id="v" style="background:var(--verde)">Vero</button><button class="p" id="f" style="background:var(--rosso)">Inventato</button><button id="r">Rigioca</button></div>
 <div id="e"></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const carte=[["La festa patronale si celebra la seconda domenica di agosto.",true,"Lo sappiamo tutti: è il programma della festa."],["Il castello fu costruito nel 1247 dagli Svevi.",false,"Claude l'ha scritto con sicurezza, ma il castello è del Cinquecento."],["Nel 1951 il paese aveva circa 6.000 abitanti.",true,"Confermato dal censimento ISTAT."],["Il nome del paese deriva da un'antica parola greca che significa 'collina'.",false,"Suona bene, ma nessuna fonte lo dice: è un'invenzione."],["La chiesa madre è dedicata a San Nicola.",true,"Basta leggere la targa sulla facciata."],["Nel paese nacque il pittore Antonio Rossi nel 1802.",false,"Il pittore non esiste: nome plausibile, fatto inventato."],["La piazza principale si chiama Piazza Garibaldi.",true,"C'è il cartello."],["Il libro 'Storia di [paese]' di Mario Bianchi fu pubblicato nel 1978.",false,"Nessun catalogo di biblioteca lo trova: è una fonte inventata."]];
 let i=2,p=2;function show(){document.getElementById('c').textContent=carte[i][0];document.getElementById('prog').textContent=`Carta ${i+1} di ${carte.length} · Punteggio ${p}`;document.getElementById('e').innerHTML=''}
 function ans(v){const [t,vera,sp]=carte[i];const ok=v===vera;if(ok)p++;document.getElementById('e').innerHTML=`<div class="esito ${ok?'ok':'no'}"><b>${ok?'Giusto':'Non era così'}.</b> Questa frase è <b>${vera?'vera':'inventata'}</b>. ${sp}</div>`;document.getElementById('prog').textContent=`Carta ${i+1} di ${carte.length} · Punteggio ${p}`;setTimeout(()=>{i=(i+1)%carte.length;show()},2500)}
 document.getElementById('v').onclick=()=>ans(true);document.getElementById('f').onclick=()=>ans(false);document.getElementById('r').onclick=()=>{i=0;p=0;show()};show();
 document.getElementById('e').innerHTML=`<div class="esito no"><b>Non era così.</b> Questa frase è <b>inventata</b>. Claude l'ha scritto con sicurezza, ma il castello è del Cinquecento.</div>`;
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 5, «Il poeta che non scrisse quella poesia» · app di esempio, dati inventati</footer>
+</body></html>

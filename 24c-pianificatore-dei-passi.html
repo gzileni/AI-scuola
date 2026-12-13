@@ -11,12 +11,43 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 .dots{display:flex;gap:10px;justify-content:center;margin-bottom:18px}.dots i{width:22px;height:22px;border-radius:50%;background:#e6ddcc;display:block}.dots i.on{background:var(--verde)}.dots i.cur{background:var(--acc)}
 .passo{text-align:center;padding:40px 30px}.passo .n{color:var(--mute);font-size:18px}.passo .t{font-size:38px;line-height:1.3;margin:12px 0 20px;font-weight:700}.passo .tm{font-size:64px;font-weight:800;color:var(--blu);font-variant-numeric:tabular-nums}
 .ctrl{display:flex;gap:14px;margin-top:16px}.ctrl button{flex:1;font-size:26px;padding:20px}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1 style="font-size:26px">Il mio compito: riassunto del capitolo 7</h1>
 <div class="dots" id="dots"></div>
 <div class="card passo" id="p"></div>
 <div class="ctrl"><button id="pausa">Pausa</button><button class="p" id="fatto" style="background:var(--verde)">✔ Fatto</button></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const passi=[["Leggi il primo paragrafo, solo quello",5],["Sottolinea la frase più importante",3],["Scrivila con parole tue sul quaderno",5],["Leggi il secondo paragrafo",5],["Sottolinea e riscrivi anche questa",6],["Metti insieme le due frasi: è il riassunto",6]];
 let i=2,sec=passi[2][1]*60,run=true,t0;function dots(){document.getElementById('dots').innerHTML=passi.map((p,k)=>`<i class="${k<i?'on':k==i?'cur':''}"></i>`).join('')}
 function show(){if(i>=passi.length){const tot=passi.reduce((a,p)=>a+p[1],0);document.getElementById('p').innerHTML=`<div class="t">Il compito è finito.</div><div class="n">${passi.length} passi · circa ${tot} minuti</div>`;document.querySelector('.ctrl').style.display='none';dots();return}document.getElementById('p').innerHTML=`<div class="n">Passo ${i+1} di ${passi.length}</div><div class="t">${passi[i][0]}</div><div class="tm" id="tm"></div><div class="n">minuti previsti: ${passi[i][1]}</div>`;dots();tick()}
@@ -24,4 +55,5 @@ function tick(){const m=Math.floor(Math.max(0,sec)/60),s=Math.max(0,sec)%60;cons
 setInterval(()=>{if(run&&sec>0){sec--;tick()}},1000);
 document.getElementById('fatto').onclick=()=>{i++;if(i<passi.length)sec=passi[i][1]*60;show()};document.getElementById('pausa').onclick=e=>{run=!run;e.target.textContent=run?'Pausa':'Riprendi'};
 sec=3*60+42;show();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 19, «Imparare in modo diverso» · app di esempio, dati inventati</footer>
+</body></html>

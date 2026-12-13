@@ -10,14 +10,48 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .reg{display:grid;grid-template-columns:1fr 70px 70px 70px 120px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:19px}.reg input{width:100%;text-align:center}.h{font-size:15px;color:var(--mute);font-weight:700}
 .ok{color:var(--verde);font-weight:800}.ko{color:var(--rosso);font-weight:800}h2{font-size:22px;margin:16px 0 6px}#patto{display:none;background:#fff;padding:36px;line-height:1.6}#patto li{margin-bottom:8px}
-</style></head><body><main>
-<h1>Il voto del patto</h1><p class="sub">Classe 5A · 24 presenti. Regola per regola, per alzata di mano.</p>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto!important}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.reg input{padding:8px 4px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+.reg{grid-template-columns:1fr 1fr 1fr 1.7fr;gap:6px}.reg>span:last-child{font-size:16px}.reg>:first-child{grid-column:1/-1}
+}
+</style>
+</head><body><main>
+<h1>Il voto del patto</h1><p class="sub">Classe 5A (esempio) · 24 presenti. Regola per regola, per alzata di mano.</p>
 <div id="app"><div class="card"><div class="reg h"><span>Regola</span><span>Sì</span><span>No</span><span>Ast.</span><span>Esito</span></div><h2>Noi studenti</h2><div id="s"></div><h2>Noi docenti</h2><div id="d"></div></div>
 <div class="row" style="margin-top:14px"><input id="nt" placeholder="Nuova regola…" style="flex:1"><select id="ng"><option value="s">Noi studenti</option><option value="d">Noi docenti</option></select><button id="add">Aggiungi</button><button class="p" id="gen">Il nostro patto</button></div></div>
 <div id="patto"></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 let regole=[["s","Dichiariamo sempre se e come abbiamo usato l'IA in un compito.",22,1,1],["s","Il tutor socratico si usa dopo aver provato da soli.",18,4,2],["s","Nomi, foto e dati di compagni non entrano mai in una chat con un'IA.",24,0,0],["s","Una notizia che fa arrabbiare si controlla prima di condividerla.",20,2,2],["s","Niente IA per i compiti di matematica, mai.",7,15,2],["d","Diciamo prima quando un compito va fatto senza IA.",24,0,0],["d","Non usiamo rilevatori automatici per accusare uno studente.",23,0,1]];
-function render(){['s','d'].forEach(g=>{document.getElementById(g).innerHTML=regole.map((r,i)=>r[0]==g?`<div class="reg"><span>${r[1]}</span><input type="number" data-i="${i}" data-k="2" value="${r[2]}"><input type="number" data-i="${i}" data-k="3" value="${r[3]}"><input type="number" data-i="${i}" data-k="4" value="${r[4]}"><span class="${r[2]>r[3]?'ok':'ko'}">${r[2]>r[3]?'Approvata':'Respinta'}</span></div>`:'').join('')});document.querySelectorAll('.reg input').forEach(x=>x.oninput=()=>{regole[x.dataset.i][x.dataset.k]=+x.value;render()})}
+function render(){['s','d'].forEach(g=>{document.getElementById(g).innerHTML=regole.map((r,i)=>r[0]==g?`<div class="reg"><span>${esc(r[1])}</span><input type="number" data-i="${i}" data-k="2" value="${r[2]}"><input type="number" data-i="${i}" data-k="3" value="${r[3]}"><input type="number" data-i="${i}" data-k="4" value="${r[4]}"><span id="es${i}" class="${r[2]>r[3]?'ok':'ko'}">${r[2]>r[3]?'Approvata':'Respinta'}</span></div>`:'').join('')});document.querySelectorAll('.reg input').forEach(x=>x.oninput=()=>{const r=regole[x.dataset.i];r[x.dataset.k]=+x.value;const e=document.getElementById('es'+x.dataset.i);e.className=r[2]>r[3]?'ok':'ko';e.textContent=r[2]>r[3]?'Approvata':'Respinta'})}
 document.getElementById('add').onclick=()=>{const t=document.getElementById('nt').value.trim();if(!t)return;regole.push([document.getElementById('ng').value,t,0,0,0]);document.getElementById('nt').value='';render()};
-document.getElementById('gen').onclick=()=>{const oggi=new Date(),rev=new Date(oggi);rev.setFullYear(oggi.getFullYear()+1);const f=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});const ap=g=>regole.filter(r=>r[0]==g&&r[2]>r[3]).map(r=>`<li>${r[1]}</li>`).join('');document.getElementById('app').style.display='none';const p=document.getElementById('patto');p.style.display='block';p.innerHTML=`<h1>Il patto della classe 5A sull'uso dell'IA</h1><h2>Noi studenti ci impegniamo a</h2><ol>${ap('s')}</ol><h2>Noi docenti ci impegniamo a</h2><ol>${ap('d')}</ol><p>Approvato il ${f(oggi)}. Da rileggere insieme il ${f(rev)}.</p><p>Firme: ______________________________________________________</p><button onclick="location.reload()">Torna al voto</button>`};render();
-</script></main></body></html>
+document.getElementById('gen').onclick=()=>{const oggi=new Date(),rev=new Date(oggi);rev.setFullYear(oggi.getFullYear()+1);const f=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});const ap=g=>regole.filter(r=>r[0]==g&&r[2]>r[3]).map(r=>`<li>${esc(r[1])}</li>`).join('');document.getElementById('app').style.display='none';const p=document.getElementById('patto');p.style.display='block';p.innerHTML=`<h1>Il patto della classe 5A sull'uso dell'IA</h1><h2>Noi studenti ci impegniamo a</h2><ol>${ap('s')}</ol><h2>Noi docenti ci impegniamo a</h2><ol>${ap('d')}</ol><p>Approvato il ${f(oggi)}. Da rileggere insieme il ${f(rev)}.</p><p>Firme: ______________________________________________________</p><button onclick="location.reload()">Torna al voto</button>`};render();
+</script></main><footer class="ua">Un adulto accanto · Capitolo 24, «Il patto della nostra classe» · app di esempio, dati inventati</footer>
+</body></html>
