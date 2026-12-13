@@ -31,7 +31,7 @@ h1{font-size:28px}
 img,svg,canvas,video,input,select,textarea{max-width:100%}
 button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
 table{max-width:100%}
-.card:has(table){overflow-x:auto}
+.card:has(table){overflow-x:auto!important}
 td,th{padding:6px!important}
 .grid2,.grid3,.griglia{grid-template-columns:1fr!important}
 .grid4{grid-template-columns:1fr 1fr!important}
@@ -55,7 +55,7 @@ Plesso contrada Serra;1965;NO;;NO
 Ist. professionale "Marconi";1979;;SI;NO</textarea></details>
 <div class="row" style="margin-bottom:12px"><input id="filtro" placeholder="Filtra…" style="flex:1"><select id="col"></select><span class="cnt" id="cnt"></span></div>
 <div class="card" style="padding:0;overflow:hidden"><table id="tb"></table></div>
-<p class="mute" style="margin-top:10px">Dati di esempio. Claude aveva scritto "7 scuole su 11 non hanno la palestra": contate voi.</p>
+<p class="mute" style="margin-top:10px">Dati di esempio. Un'affermazione da verificare: "7 scuole su 11 non hanno la palestra". Contate voi quante righe dicono NO e quante hanno la casella vuota.</p>
 <script>
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
