@@ -10,14 +10,47 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .ind{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:21px}.ind input[type=checkbox]{width:26px;height:26px}.ind input[type=number]{width:90px;text-align:center}.ind .r{margin-left:auto;color:var(--mute);min-width:150px;text-align:right}
 .num{font-size:64px;font-weight:800;text-align:center;padding:10px}.trov{color:var(--rosso)}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.ind{flex-wrap:wrap;font-size:18px}.ind>span:not(.r):not(.mute){flex:1 1 200px}.ind .r{min-width:0}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Il puzzle dei dati</h1><p class="sub">Ogni indizio sembra innocuo. Insieme, trovano una persona. (Dati inventati.)</p>
 <div class="card"><div class="row" style="justify-content:center;gap:10px"><span class="mute">Abitanti del paese</span><input type="number" id="ab" value="5000" style="width:130px;text-align:center"></div><div class="num" id="n">5000</div><div class="mute" style="text-align:center" id="t">persone potrebbero essere lei</div></div>
 <div class="card" style="margin-top:14px" id="lista"></div>
 <div class="row" style="margin-top:14px"><button id="reset">Ricomincia</button></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const ind=[["frequenta la terza media",3,true],["vive nel nostro paese",100,true],["gioca a pallavolo",8,true],["si allena il martedì alle 18",30,true],["ha un fratello gemello",1,false],["ha un cane bianco",10,false]];
 const L=document.getElementById('lista');ind.forEach((d,i)=>{L.innerHTML+=`<div class="ind"><input type="checkbox" ${d[2]?'checked':''} data-i="${i}"><span>${d[0]}</span><span class="mute">su 100:</span><input type="number" value="${d[1]}" data-i="${i}"><span class="r" id="r${i}"></span></div>`});
 function calc(){let n=parseInt(document.getElementById('ab').value)||0;const cb=[...L.querySelectorAll('input[type=checkbox]')],nu=[...L.querySelectorAll('input[type=number]')];cb.forEach((c,i)=>{if(c.checked){n=n*(parseInt(nu[i].value)||0)/100;document.getElementById('r'+i).textContent='restano '+Math.max(1,Math.round(n))}else document.getElementById('r'+i).textContent=''});const N=document.getElementById('n');N.textContent=n<=1?'1':Math.round(n);N.classList.toggle('trov',n<=1.5);document.getElementById('t').textContent=n<=1.5?'Trovata.':'persone potrebbero essere lei'}
 L.addEventListener('input',calc);document.getElementById('ab').addEventListener('input',calc);document.getElementById('reset').onclick=()=>{L.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);calc()};calc();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 11, «Il prezzo delle nostre informazioni» · app di esempio, dati inventati</footer>
+</body></html>

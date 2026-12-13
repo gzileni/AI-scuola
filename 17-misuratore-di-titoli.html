@@ -10,12 +10,44 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 textarea{width:100%;min-height:110px;font-size:22px}.t{font-size:24px;line-height:1.6;margin-top:12px}mark{padding:2px 4px;border-radius:4px}.emo{background:#ffc9c9}.urg{background:#ffd8a8}.vag{background:#d0bfff}.mai{background:#fff3bf}
 .sc{display:flex;gap:16px;margin-top:14px}.sc .card{flex:1}.sc .n{font-size:46px;font-weight:800}.leg{font-size:16px;color:var(--mute);margin-top:10px}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Misuratore di titoli</h1><p class="sub">Incolla un titolo. L'app conta le tecniche che la classe ha imparato a riconoscere.</p>
 <div class="card"><textarea id="in">SCANDALO! Da lunedì nella scuola media di Rocca Serena i compiti saranno VIETATI. Lo ha deciso il preside dopo che un esperto ha rivelato che fanno male al cervello. I genitori sono furiosi. Condividi prima che la cancellino!</textarea><div class="t" id="out"></div><div class="leg">■ rosso: emozione · ■ arancio: urgenza · ■ viola: fonte vaga · ■ giallo: tutto maiuscolo</div></div>
 <div class="sc"><div class="card"><div class="mute">Cliccabilità</div><div class="n" style="color:var(--rosso)" id="c">0</div></div><div class="card"><div class="mute">Informazioni verificabili</div><div class="n" style="color:var(--verde)" id="v">0</div><div class="mute" id="vd"></div></div></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const emo=["scandalo","furiosi","incredibile","pericolosissimo","male al cervello","senza parole"],urg=["subito","adesso","prima che","condividi","inoltralo"],vag=["un esperto","i medici","uno scienziato","gli esperti","un famoso"];
-function run(){let t=document.getElementById('in').value,h=t,n={e:0,u:0,v:0,m:0};const rep=(list,cls,k)=>list.forEach(w=>{const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,m=>{n[k]++;return `<mark class="${cls}">${m}</mark>`})});rep(emo,'emo','e');rep(urg,'urg','u');rep(vag,'vag','v');h=h.replace(/\b[A-ZÀ-Ù]{4,}\b/g,m=>{n.m++;return `<mark class="mai">${m}</mark>`});const ex=(t.match(/!/g)||[]).length;document.getElementById('out').innerHTML=h;document.getElementById('c').textContent=Math.min(10,n.e*2+n.u*2+n.v+n.m+ex)+' / 10';const date=/\b(19|20)\d\d\b|\b\d{1,2} (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/i.test(t),nome=/\b(preside|sindaco|professor[e]?|dott\.?)\s+[A-Z][a-z]+/.test(t);const v=(date?4:0)+(nome?4:0)+(/\bvia\b|\bpiazza\b/i.test(t)?2:0);document.getElementById('v').textContent=v+' / 10';document.getElementById('vd').textContent=(date?'data ✔ ':'manca la data · ')+(nome?'nome ✔':'nessun nome')}
+function run(){let t=document.getElementById('in').value,h=esc(t),n={e:0,u:0,v:0,m:0};const rep=(list,cls,k)=>list.forEach(w=>{const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,m=>{n[k]++;return `<mark class="${cls}">${m}</mark>`})});rep(emo,'emo','e');rep(urg,'urg','u');rep(vag,'vag','v');h=h.replace(/\b[A-ZÀ-Ù]{4,}\b/g,m=>{n.m++;return `<mark class="mai">${m}</mark>`});const ex=(t.match(/!/g)||[]).length;document.getElementById('out').innerHTML=h;document.getElementById('c').textContent=Math.min(10,n.e*2+n.u*2+n.v+n.m+ex)+' / 10';const date=/\b(19|20)\d\d\b|\b\d{1,2} (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/i.test(t),nome=/\b(preside|sindaco|professor[e]?|dott\.?)\s+[A-Z][a-z]+/.test(t);const v=(date?4:0)+(nome?4:0)+(/\bvia\b|\bpiazza\b/i.test(t)?2:0);document.getElementById('v').textContent=v+' / 10';document.getElementById('vd').textContent=(date?'data ✔ ':'manca la data · ')+(nome?'nome ✔':'nessun nome')}
 document.getElementById('in').addEventListener('input',run);run();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 8, «La folla e gli untori» · app di esempio, dati inventati</footer>
+</body></html>

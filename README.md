@@ -1,13 +1,13 @@
 # Un adulto accanto · Laboratori per la classe
 
-Piccole app interattive per parlare di intelligenza artificiale in classe. Ogni attività è un singolo file HTML: niente installazioni, niente account, niente dipendenze esterne. Si apre nel browser (anche offline) e si proietta alla LIM o si usa sui dispositivi degli studenti.
+Piccole app interattive per parlare di intelligenza artificiale in classe. Si usano anche online, senza scaricare nulla: <https://gzileni.github.io/AI-scuola/>. Ogni attività è un singolo file HTML: niente installazioni, niente account, niente dipendenze esterne. Si apre nel browser (anche offline) e si proietta alla LIM o si usa sui dispositivi degli studenti.
 
 ## Come si usa
 
 1. Scarica o clona il repository.
 2. Apri il file `.html` dell'attività con un browser qualsiasi.
 
-Nessun dato esce dal computer: le app non usano server né servizi esterni.
+Nessun dato esce dal computer: le app non usano server né servizi esterni. La lettura ad alta voce (24a, 24b, 24d) usa solo le voci italiane installate sul computer che funzionano senza Internet; se non ce n'è una, l'app lo dice e non legge. Per attivarla basta installare una voce italiana offline nelle impostazioni del sistema operativo.
 
 ## Percorso interdisciplinare
 
@@ -74,4 +74,4 @@ Supporti per studenti con DSA o bisogni educativi speciali, costruiti attorno a 
 
 ## Licenza
 
-Distribuito con licenza Apache 2.0. Vedi [LICENSE](LICENSE).
+Il codice è distribuito con licenza Apache 2.0 ([LICENSE](LICENSE)); schede, testi e contenuti didattici con licenza CC BY-NC-SA 4.0 ([LICENSE-CONTENUTI](LICENSE-CONTENUTI)).

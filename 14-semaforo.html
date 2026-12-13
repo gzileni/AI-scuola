@@ -10,14 +10,46 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .col{border-radius:16px;padding:16px;min-height:300px;color:#fff}.col h2{margin:0 0 4px;font-size:24px}.col .d{font-size:16px;opacity:.9;margin-bottom:12px}
 .it{background:rgba(255,255,255,.95);color:var(--ink);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:center}.it .mv{font-size:14px;opacity:.6}
-</style></head><body><main>
-<h1>Il semaforo della classe 2B</h1><p class="sub">Scrivi una richiesta che si potrebbe fare a un'IA e mettila nel colore giusto.</p>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
+<h1>Il semaforo della classe</h1><p class="sub">Scrivi una richiesta che si potrebbe fare a un'IA e mettila nel colore giusto.</p>
 <div class="row" style="margin-bottom:14px"><input id="in" style="flex:1" placeholder="Una richiesta a un'IA…"><button style="background:var(--verde);color:#fff" onclick="add('v')">Verde</button><button style="background:var(--giallo);color:#fff" onclick="add('g')">Giallo</button><button style="background:var(--rosso);color:#fff" onclick="add('r')">Rosso</button><button onclick="window.print()">Stampa</button></div>
 <div class="grid3">
 <div class="col" style="background:var(--verde)"><h2>Verde</h2><div class="d">allena il pensiero</div><div id="v"></div></div>
 <div class="col" style="background:var(--giallo)"><h2>Giallo</h2><div class="d">dipende</div><div id="g"></div></div>
 <div class="col" style="background:var(--rosso)"><h2>Rosso</h2><div class="d">sostituisce il pensiero</div><div id="r"></div></div></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const d={v:["Non ho capito il teorema di Pitagora, spiegamelo con un esempio","Fammi cinque domande sul capitolo che ho studiato","Leggi il mio paragrafo e dimmi cosa non è chiaro, senza riscriverlo","Fammi un esempio in più"],g:["Correggi l'ortografia del mio tema","Riassumi un testo che ho già letto","Dammi una scaletta da cui partire"],r:["Risolvi questa equazione e dammi solo il risultato","Scrivi il riassunto del libro che dovevo leggere","Scrivimi il tema"]};
-const ord=['v','g','r'];function render(){for(const k in d)document.getElementById(k).innerHTML=d[k].map((t,i)=>`<div class="it"><span>${t}</span><span class="mv"><span onclick="mv('${k}',${i},-1)" style="cursor:pointer">◀</span> <span onclick="mv('${k}',${i},1)" style="cursor:pointer">▶</span></span></div>`).join('')}function mv(k,i,dir){const j=ord.indexOf(k)+dir;if(j<0||j>2)return;d[ord[j]].push(d[k].splice(i,1)[0]);render()}function add(k){const t=document.getElementById('in').value.trim();if(!t)return;d[k].push(t);document.getElementById('in').value='';render()}render();
-</script></main></body></html>
+const ord=['v','g','r'];function render(){for(const k in d)document.getElementById(k).innerHTML=d[k].map((t,i)=>`<div class="it"><span>${esc(t)}</span><span class="mv"><button aria-label="sposta a sinistra" onclick="mv('${k}',${i},-1)" style="font-size:15px;padding:4px 10px">◀</button> <button aria-label="sposta a destra" onclick="mv('${k}',${i},1)" style="font-size:15px;padding:4px 10px">▶</button></span></div>`).join('')}function mv(k,i,dir){const j=ord.indexOf(k)+dir;if(j<0||j>2)return;d[ord[j]].push(d[k].splice(i,1)[0]);render()}function add(k){const t=document.getElementById('in').value.trim();if(!t)return;d[k].push(t);document.getElementById('in').value='';render()}render();
+</script></main><footer class="ua">Un adulto accanto · Capitolo 15, «Sapere senza aver studiato» · app di esempio, dati inventati</footer>
+</body></html>

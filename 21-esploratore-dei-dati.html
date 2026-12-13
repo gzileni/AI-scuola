@@ -10,7 +10,36 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 table{width:100%;border-collapse:collapse;font-size:17px}th{cursor:pointer;background:#f1e9da}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}td.r{color:var(--mute);width:40px}td.v{color:var(--rosso);font-style:italic}
 .cnt{background:#d3f9d8;padding:10px 14px;border-radius:10px;font-size:19px}textarea{width:100%;min-height:70px;font-size:15px;font-family:monospace}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Esploratore dei dati</h1><p class="sub">Incolla il file CSV del Ministero. Ordina, filtra, conta. Ogni riga ha il suo numero.</p>
 <details class="card" style="margin-bottom:12px"><summary class="mute">Il file CSV (incolla qui)</summary><textarea id="csv">DENOMINAZIONE;ANNO_COSTRUZIONE;PALESTRA;LAB_INFORMATICA;MENSA
 Scuola primaria "G. Pascoli";1962;SI;NO;SI
@@ -28,7 +57,10 @@ Ist. professionale "Marconi";1979;;SI;NO</textarea></details>
 <div class="card" style="padding:0;overflow:hidden"><table id="tb"></table></div>
 <p class="mute" style="margin-top:10px">Dati di esempio. Claude aveva scritto "7 scuole su 11 non hanno la palestra": contate voi.</p>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 let H=[],R=[],sortK=-1,asc=true;function parse(){const l=document.getElementById('csv').value.trim().split(/\r?\n/);const sep=l[0].includes(';')?';':',';H=l[0].split(sep);R=l.slice(1).map((x,i)=>({n:i+1,c:x.split(sep)}));document.getElementById('col').innerHTML=H.map((h,i)=>`<option value="${i}">${h}</option>`).join('');document.getElementById('col').value=2;render()}
-function render(){const f=document.getElementById('filtro').value.toLowerCase(),k=+document.getElementById('col').value;let rows=R.filter(r=>!f||r.c.join(' ').toLowerCase().includes(f));if(sortK>=0)rows=rows.slice().sort((a,b)=>(a.c[sortK]||'').localeCompare(b.c[sortK]||'',undefined,{numeric:true})*(asc?1:-1));document.getElementById('tb').innerHTML='<tr><th>#</th>'+H.map((h,i)=>`<th data-i="${i}">${h}${sortK==i?(asc?' ▲':' ▼'):''}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td class="r">${r.n}</td>${r.c.map(v=>v===''?'<td class="v">(vuoto)</td>':`<td>${v}</td>`).join('')}</tr>`).join('');const si=rows.filter(r=>r.c[k]=='SI').length,no=rows.filter(r=>r.c[k]=='NO').length,vu=rows.filter(r=>!r.c[k]).length;document.getElementById('cnt').innerHTML=`Righe visibili: <b>${rows.length}</b> · ${H[k]} = SI: <b>${si}</b> · NO: <b>${no}</b> · vuote: <b>${vu}</b>`;document.querySelectorAll('th[data-i]').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;asc=sortK==i?!asc:true;sortK=i;render()})}
+function render(){const f=document.getElementById('filtro').value.toLowerCase(),k=+document.getElementById('col').value;let rows=R.filter(r=>!f||r.c.join(' ').toLowerCase().includes(f));if(sortK>=0)rows=rows.slice().sort((a,b)=>(a.c[sortK]||'').localeCompare(b.c[sortK]||'',undefined,{numeric:true})*(asc?1:-1));document.getElementById('tb').innerHTML='<tr><th>#</th>'+H.map((h,i)=>`<th data-i="${i}" tabindex="0" title="ordina">${esc(h)}${sortK==i?(asc?' ▲':' ▼'):''}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td class="r">${r.n}</td>${r.c.map(v=>v===''?'<td class="v">(vuoto)</td>':`<td>${esc(v)}</td>`).join('')}</tr>`).join('');const si=rows.filter(r=>r.c[k]=='SI').length,no=rows.filter(r=>r.c[k]=='NO').length,vu=rows.filter(r=>!r.c[k]).length;document.getElementById('cnt').innerHTML=`Righe visibili: <b>${rows.length}</b> · ${H[k]} = SI: <b>${si}</b> · NO: <b>${no}</b> · vuote: <b>${vu}</b>`;document.querySelectorAll('th[data-i]').forEach(t=>{t.onclick=()=>{const i=+t.dataset.i;asc=sortK==i?!asc:true;sortK=i;render()};t.onkeydown=e=>{if(e.key=='Enter')t.click()}})}
 document.getElementById('csv').addEventListener('input',parse);document.getElementById('filtro').addEventListener('input',render);document.getElementById('col').addEventListener('change',render);parse();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 23, «La scuola raccontata dai numeri» · app di esempio, dati inventati</footer>
+</body></html>

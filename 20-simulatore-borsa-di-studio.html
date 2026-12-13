@@ -10,14 +10,47 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 
 .sl{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:19px}.sl input{flex:1}.sl b{width:170px}.sl span{width:30px;text-align:right}
 table{width:100%;border-collapse:collapse;font-size:18px}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}tr.w{background:#d3f9d8;font-weight:700}.nota{color:var(--rosso);font-size:16px;font-weight:400}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+#tb td:last-child{min-width:140px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1>Simulatore della borsa di studio</h1><p class="sub">Tre borse, dieci candidati inventati. Le regole le decidete voi con i cursori.</p>
 <div class="grid2" style="grid-template-columns:1fr 1.6fr">
 <div class="card"><div class="sl"><b>Media dei voti</b><input type="range" id="pm" min="0" max="10" value="10"><span id="vm">10</span></div><div class="sl"><b>Assenze (tolgono)</b><input type="range" id="pa" min="0" max="10" value="6"><span id="va">6</span></div><div class="sl"><b>Reddito basso (aggiunge)</b><input type="range" id="pr" min="0" max="10" value="0"><span id="vr">0</span></div>
 <div class="mute" style="margin-top:10px" id="formula"></div><div class="row" style="margin-top:12px"><button class="p" id="note">Leggi le note</button></div></div>
 <div class="card"><table id="tb"></table></div></div>
 <script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 const C=[["A",8.9,3,4,"nessuna"],["B",7.4,1,31,"assiste il nonno malato quando i genitori lavorano"],["C",8.2,2,6,"nessuna"],["D",7.1,1,12,"lavora il pomeriggio nel negozio di famiglia"],["E",8.7,3,2,"nessuna"],["F",7.8,2,9,"ha cambiato scuola a metà anno per un trasferimento"],["G",6.9,1,8,"in Italia da due anni, sta ancora imparando la lingua"],["H",8.0,2,5,"nessuna"],["I",7.6,1,20,"un lungo ricovero in ospedale a novembre"],["L",8.4,3,3,"nessuna"]];const R={1:"basso",2:"medio",3:"alto"};let mostra=false;
 function calc(){const pm=+document.getElementById('pm').value,pa=+document.getElementById('pa').value,pr=+document.getElementById('pr').value;['m','a','r'].forEach(k=>document.getElementById('v'+k).textContent=document.getElementById('p'+k).value);document.getElementById('formula').innerHTML=`<b>Formula:</b> punti = media × ${pm} − assenze × ${pa} + (reddito basso ? ${pr*10} : 0)`;const rows=C.map(c=>({c,p:c[1]*pm-c[3]*pa+(c[2]==1?pr*10:0)})).sort((x,y)=>y.p-x.p);document.getElementById('tb').innerHTML='<tr><th>#</th><th>Media</th><th>Reddito</th><th>Assenze</th><th>Punti</th></tr>'+rows.map((r,i)=>`<tr class="${i<3?'w':''}"><td>${r.c[0]}</td><td>${r.c[1].toFixed(1).replace('.',',')}</td><td>${R[r.c[2]]}</td><td>${r.c[3]}</td><td>${Math.round(r.p)}${mostra&&i>=3&&r.c[4]!='nessuna'?` <span class="nota">· ${r.c[4]}</span>`:''}</td></tr>`).join('')}
 document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('input',calc));document.getElementById('note').onclick=()=>{mostra=!mostra;calc()};mostra=true;calc();
-</script></main></body></html>
+</script></main><footer class="ua">Un adulto accanto · Capitolo 12, «Chi merita una borsa di studio?» · app di esempio, dati inventati</footer>
+</body></html>

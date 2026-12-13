@@ -11,17 +11,54 @@ button.p{background:var(--acc);color:#fff}input,textarea,select{font-size:21px;p
 .sch{padding:30px 34px;min-height:300px}.sch .w{font-size:44px;font-weight:800;display:flex;justify-content:space-between;align-items:center}.sch .w span.s{cursor:pointer;font-size:40px;color:#ccc}.sch .w span.s.on{color:#f59f00}
 .sch .d{font-size:28px;line-height:1.5;margin:16px 0}.sch .e{font-size:22px;color:var(--mute);line-height:1.5}.sch .e b{color:var(--ink)}
 .nav{display:flex;gap:12px;margin-top:14px}.nav button{flex:1;font-size:24px}.lista{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lista span{padding:6px 12px;border-radius:999px;background:#f1e9da;font-size:17px;cursor:pointer}.lista span.on{background:#ffe066}
-</style></head><body><main>
+</style><style id="tema-un-adulto-accanto">
+/* Tema comune delle app di "Un adulto accanto" (v3): contrasto, tastiera, LIM, stampa in bianco e nero */
+:root{--mute:#4f5a66;--giallo:#a85400}
+button,select,summary,[role=button],[role=switch]{min-height:44px}
+input,textarea{min-height:40px}
+:focus-visible{outline:4px solid #1864ab!important;outline-offset:3px}
+[role=button],[role=switch]{cursor:pointer}
+footer.ua{max-width:1000px;margin:0 auto;padding:0 24px 24px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff!important;color:#000!important}button,.row input,.row select{display:none!important}.card{box-shadow:none!important;border:1.5px solid #000!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="schermi-stretti">
+/* Schermi stretti (da 360 px): nessuno scorrimento orizzontale */
+@media (max-width:600px){
+body{font-size:18px;overflow-wrap:break-word}
+main{padding:20px 14px 32px}
+h1{font-size:28px}
+*{min-width:0}
+img,svg,canvas,video,input,select,textarea{max-width:100%}
+button{font-size:18px;padding:12px 14px;white-space:normal;overflow-wrap:normal;min-width:auto}
+table{max-width:100%}
+.card:has(table){overflow-x:auto}
+td,th{padding:6px!important}
+.grid2,.grid3,.griglia{grid-template-columns:1fr!important}
+.grid4{grid-template-columns:1fr 1fr!important}
+footer.ua{padding:0 14px 20px}
+.row>input:not([type]),.row>input[type=text]{flex:1 1 100%!important}
+}
+</style>
+</head><body><main>
 <h1 style="font-size:26px">Dizionario del capitolo 7 — Le Crociate</h1>
 <input id="cerca" placeholder="Cerca una parola…" style="width:100%;margin-bottom:14px">
 <div class="card sch" id="s"></div>
 <div class="nav"><button id="prev">◀</button><button class="p" id="leggi">🔊 Leggimi</button><button id="next">▶</button></div>
 <div class="lista" id="l"></div>
+<p class="mute" id="voce" role="status" aria-live="polite" style="font-size:16px"></p>
 <script>
+function vocLocale(){if(!('speechSynthesis' in window))return null;return speechSynthesis.getVoices().find(x=>x.localService&&/^it/i.test(x.lang))||null}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+function senzaVoce(){document.getElementById('voce').textContent='Lettura ad alta voce non disponibile: su questo computer non c\'è una voce italiana che funzioni senza Internet. Le voci in rete sono escluse perché manderebbero il testo a un server. Si può installare una voce italiana offline nelle impostazioni del sistema.'}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 let P=[["crociata","Un viaggio armato di cristiani verso Gerusalemme, nel Medioevo.","Nel 1096 partì la prima crociata.","Immagina una lunga fila di cavalieri e contadini con una croce rossa cucita sul mantello.",true],["concilio","Una grande riunione di vescovi e del papa per decidere cose importanti della Chiesa.","Il papa convocò un concilio a Clermont.","Come un'assemblea di tutta la scuola, ma con solo persone di Chiesa.",false],["indulgenza","Il perdono dei peccati promesso dalla Chiesa.","A chi partiva fu promessa l'indulgenza.","Come se un debito venisse cancellato del tutto.",true],["pellegrino","Una persona che fa un lungo viaggio per arrivare in un luogo sacro.","Molti pellegrini andavano a Gerusalemme già prima delle crociate.","Un viandante con un bastone, un mantello e una conchiglia.",false],["assedio","Quando un esercito circonda una città per costringerla ad arrendersi.","L'assedio di Gerusalemme durò più di un mese.","Una città chiusa dentro le mura, con l'esercito tutto intorno che aspetta.",true],["saraceni","Il nome che i cristiani del Medioevo davano ai musulmani.","I cronisti chiamavano saraceni i difensori della città.","È una parola di allora: oggi diciamo musulmani.",false]];
 let i=0;function ord(){return P.map((p,k)=>k).sort((a,b)=>(P[b][4]-P[a][4]))}
 function show(){const p=P[i];document.getElementById('s').innerHTML=`<div class="w"><span>${p[0]}</span><span class="s ${p[4]?'on':''}" id="star">★</span></div><div class="d">${p[1]}</div><div class="e"><b>Esempio:</b> ${p[2]}<br><b>Immaginala così:</b> ${p[3]}</div>`;document.getElementById('star').onclick=()=>{P[i][4]=!P[i][4];show()};document.getElementById('l').innerHTML=ord().map(k=>`<span class="${k==i?'on':''}" data-k="${k}">${P[k][4]?'★ ':''}${P[k][0]}</span>`).join('');document.querySelectorAll('.lista span').forEach(s=>s.onclick=()=>{i=+s.dataset.k;show()})}
 document.getElementById('next').onclick=()=>{i=(i+1)%P.length;show()};document.getElementById('prev').onclick=()=>{i=(i-1+P.length)%P.length;show()};
 document.getElementById('cerca').addEventListener('input',e=>{const k=P.findIndex(p=>p[0].startsWith(e.target.value.toLowerCase()));if(k>=0){i=k;show()}});
-document.getElementById('leggi').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(P[i][0]+'. '+P[i][1]+' '+P[i][2]);u.lang='it-IT';u.rate=.9;speechSynthesis.speak(u)};show();
-</script></main></body></html>
+document.getElementById('leggi').onclick=()=>{const v=vocLocale();if(!v){senzaVoce();return}document.getElementById('voce').textContent='';speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(P[i][0]+'. '+P[i][1]+' '+P[i][2]);u.voice=v;u.lang='it-IT';u.rate=.9;speechSynthesis.speak(u)};show();
+</script></main><footer class="ua">Un adulto accanto · Capitolo 19, «Imparare in modo diverso» · app di esempio, dati inventati</footer>
+</body></html>
