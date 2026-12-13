@@ -1,4 +1,4 @@
-# AI-scuola
+# Un adulto accanto · Laboratori per la classe
 
 Piccole app interattive per parlare di intelligenza artificiale in classe. Ogni attività è un singolo file HTML: niente installazioni, niente account, niente dipendenze esterne. Si apre nel browser (anche offline) e si proietta alla LIM o si usa sui dispositivi degli studenti.
 
@@ -8,6 +8,13 @@ Piccole app interattive per parlare di intelligenza artificiale in classe. Ogni 
 2. Apri il file `.html` dell'attività con un browser qualsiasi.
 
 Nessun dato esce dal computer: le app non usano server né servizi esterni.
+
+## Percorso interdisciplinare
+
+- [L’officina di Valla](laboratori/valla.html) · Tre documenti simulati, una scheda stampabile e un confronto ragionato sulla datazione.
+- [Python per principianti](https://gzileni.github.io/corso_python_ai_data_science/) · Otto lezioni introduttive. Il sito richiede una connessione.
+
+I numeri dei file qui sotto identificano le attività storiche. Per scegliere il laboratorio usate il titolo.
 
 ## Le attività
 
